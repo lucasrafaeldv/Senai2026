@@ -6,7 +6,7 @@ const ProdutoModel = {
     // Busca todos os produtos cadastrados (SELECT).
     async listarTodos() {
         const [linhas] = await db.query(
-            'SELECT id, nome, descricao, preco, criado_em FROM produtos ORDER BY id DESC'
+            'SELECT id, nome, descricao, preco, criado_em FROM produtos ORDER BY id ASC'
         );
         return linhas; // Devolve a lista encontrada.
     },
