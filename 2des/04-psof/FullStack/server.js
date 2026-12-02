@@ -9,6 +9,7 @@ const cors = require('cors');
 
 // Importa as rotas de produtos.
 const produtoRoutes = require('./routes/produtoRoutes');
+const usuarioRoutes = require('./routes/usuarioRoutes');
 
 // Cria a aplicacao Express.
 const app = express();
@@ -24,6 +25,7 @@ app.use(express.static('public'));
 
 // Define o caminho base da API para todas as rotas de produtos.
 app.use('/api/produtos', produtoRoutes);
+app.use('/api/usuarios', usuarioRoutes);
 
 // Rota simples para verificar se a API esta funcionando.
 app.get('/api', (req, res) => {

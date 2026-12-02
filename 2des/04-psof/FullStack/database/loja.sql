@@ -13,7 +13,16 @@ CREATE TABLE IF NOT EXISTS produtos (
     preco DECIMAL(10,2) NOT NULL,
     criado_em TIMESTAMP DEFAULT CURRENT_TIMESTAMP);
 
+-- Cria tabela de Usuarios
+CREATE TABLE IF NOT EXISTS usuarios (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    nome VARCHAR(150) NOT NULL,
+    email varchar(100) NOT NULL UNIQUE,
+    senha VARCHAR(200) NOT NULL,
+    isadmin BOOLEAN NOT NULL DEFAULT(false)
+);
 
+--Inserindo alguns registro
 INSERT INTO produtos (nome, descricao, preco) VALUES
 ('teclado','Teclado usb',89.90),
 ('mouse','Mouse optico',49.90),

@@ -166,6 +166,8 @@ async function excluirProduto(id) {
     }
 }
 
+
+
 // Ao clicar em cancelar, limpa o formulario de edicao.
 btnCancelar.addEventListener('click', limparFormulario);
 
