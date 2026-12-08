@@ -1,82 +1,72 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-    <!-- Define a codificacao para aceitar acentos. -->
     <meta charset="UTF-8">
-
-    <!-- Ajusta a pagina para telas menores, como celulares. -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <!-- Texto exibido na aba do navegador. -->
     <title>Cadastro de Produtos</title>
-
-    <!-- Importa o arquivo de estilos CSS. -->
     <link rel="stylesheet" href="css/style.css">
-
-    <!-- Carrega o JavaScript depois que o HTML for interpretado. -->
     <script src="js/script.js" defer></script>
 </head>
 <body>
     <main class="container">
-        <!-- Cabecalho principal da pagina. -->
+
         <header>
-            <h1>Cadastro de Produtos</h1>
-            <p>Exemplo Full Stack com HTML, CSS, JavaScript, Node.js e MySQL.</p>
+            <h1>Cadastrado de Produto</h1>
+            <p>Exemplo de um full stack HTML, CSS, JavaScript, Node e Mysql</p>
         </header>
 
-        <!-- Formulario utilizado para cadastrar e editar produtos. -->
         <section class="card">
-            <h2 id="tituloFormulario">Novo produto</h2>
+            <h2 id="tituloFormulario">Novo Produto</h2>
 
             <form id="formProduto">
-                <!-- Campo oculto que guarda o ID durante a edicao. -->
-                <input type="hidden" id="produtoId">
+                <!-- Campo oculpo que guarda o ID durante a edição -->
+                 <input type="hidden" id="produtoId">
 
-                <label for="nome">Nome</label>
-                <input type="text" id="nome" maxlength="120" required>
+                 <label for="nome">Nome: </label>
+                 <input type="text" id="nome" maxlength="120" required>
 
-                <label for="descricao">Descricao</label>
-                <textarea id="descricao" rows="3"></textarea>
+                 <label for="descricao">Descrição: </label>
+                 <input type="text" id="descricao" rows="3" required>
 
-                <label for="preco">Preco (R$)</label>
-                <input type="number" id="preco" min="0" step="0.01" required>
+                 <label for="preco">Preço: </label>
+                 <input type="number" id="preco" min="0" step="0.01" required>
 
-                <!-- O texto do botao muda entre cadastro e edicao. -->
-                <div class="botoes">
-                    <button type="submit" id="btnSalvar">Cadastrar produto</button>
-                    <button type="button" id="btnCancelar" class="secundario" hidden>Cancelar edicao</button>
-                </div>
+                 <!-- O texto do botão muda entre cadastro e edição-->
+                 <div class="botoes">
+                    <button type="submit" id="btnSalvar">Cadastrar Produto</button>
+                    <button type="button" id="btnCancelar" class="secundario" hidden>Cancelar edicação</button>
+                 </div>
             </form>
         </section>
 
-        <!-- Area que apresenta os produtos consultados na API. -->
+        <!--Área que apresenta os produtos consultados pela API -->
         <section class="card">
-            <div class="titulo-lista">
-                <h2>Produtos cadastrados</h2>
-                <button type="button" id="btnAtualizar" class="secundario">Atualizar lista</button>
-            </div>
-
-            <!-- Mensagens de sucesso ou erro aparecem neste elemento. -->
-            <p id="mensagem" role="status"></p>
-
-            <!-- A tabela sera preenchida pelo JavaScript. -->
-            <div class="tabela-responsiva">
-                <table>
-                    <thead>
-                        <tr>
-                            <th>ID</th>
-                            <th>Nome</th>
-                            <th>Descricao</th>
-                            <th>Preco</th>
-                            <th>Acoes</th>
-                        </tr>
-                    </thead>
-                    <tbody id="listaProdutos">
-                        <!-- Os registros vindos do MySQL aparecem aqui. -->
-                    </tbody>
-                </table>
-            </div>
+            <h2>Produtos Cadastrados</h2>
+            <button type="button" id="btnAtualizar" class="secundario">Atualizar Lista</button>
         </section>
+
+        <!-- mensagem de sucesso ou erro -->
+        <p id="mensagem" role="status"></p>
+
+        <!-- tabela que vai ser preenchida pelo JavaScript-->
+        <div class="tabela-responsiva">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Nome</th>
+                        <th>Descrição</th>
+                        <th>Preço</th>
+                        <th>Ações</th>
+                    </tr>
+                </thead>
+                <tbody id="listaProduto">
+                    <!-- Será preenchido pelos dados do MySQL-->
+                </tbody>
+            </table>
+        </div>
     </main>
+
+    
 </body>
 </html>

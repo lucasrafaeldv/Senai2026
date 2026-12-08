@@ -1,178 +1,178 @@
-// Define o endereco base da API criada no Back-end.
-const API_URL = '/api/produtos';
+// Define o endereço da minha API
+const API_URL = '/api/produtos'
 
-// Guarda referencias dos elementos HTML que serao utilizados.
+// Pegando todos os elementos colocados no nosso HTML
 const formProduto = document.getElementById('formProduto');
 const produtoId = document.getElementById('produtoId');
 const nome = document.getElementById('nome');
 const descricao = document.getElementById('descricao');
 const preco = document.getElementById('preco');
-const listaProdutos = document.getElementById('listaProdutos');
+const listaProduto = document.getElementById('listaProduto');
 const mensagem = document.getElementById('mensagem');
 const tituloFormulario = document.getElementById('tituloFormulario');
 const btnSalvar = document.getElementById('btnSalvar');
 const btnCancelar = document.getElementById('btnCancelar');
 const btnAtualizar = document.getElementById('btnAtualizar');
 
-// Exibe uma mensagem na pagina e aplica uma classe visual.
-function mostrarMensagem(texto, tipo = 'sucesso') {
-    mensagem.textContent = texto; // Insere o texto sem interpretar HTML.
-    mensagem.className = tipo; // Define a classe sucesso ou erro.
+// Exibe uma mensagem na pagina e aplica uma classe visual
+function mostrarMensagem (texto, tipo = 'sucesso'){
+    mensagem.textContent = texto; //Insere um texto sem interpretação do HTML
+    mensagem.className = tipo; //Define a Classe sucesso ou erro
 }
 
-// Limpa o formulario e volta ao modo de cadastro.
-function limparFormulario() {
-    formProduto.reset(); // Limpa os campos visiveis.
-    produtoId.value = ''; // Remove o ID que indicava uma edicao.
-    tituloFormulario.textContent = 'Novo produto'; // Atualiza o titulo.
-    btnSalvar.textContent = 'Cadastrar produto'; // Atualiza o botao.
-    btnCancelar.hidden = true; // Esconde o botao de cancelar.
+//Limpar o formulário e volta ao modo de cadastro
+function limparFormulario(){
+    formProduto.reset(); // Limpar os campos
+    produtoId.value = ''; //Remove o ID
+    tituloFormulario.textContent = 'Novo Produto'; //Muda o titulo
+    btnSalvar.textContent = 'Cadastrar Produto'; //Atualiza o texto do botão
+    btnCancelar.hidden = true; //Esconde o botão de Cancelar.
 }
 
-// GET: consulta todos os produtos na API.
-async function listarProdutos() {
+
+// GET: consulta todos os produtos da API.
+async function listarProdutos(){
     try {
-        const resposta = await fetch('http://localhost:3000/api/produtos'); // Faz uma requisicao GET.
-        if (!resposta.ok) throw new Error('Nao foi possivel consultar os produtos.');
+        const resposta = await fetch('http://localhost:3000/api/produtos'); //Ela ta fazendo uma requisição GET 
+        if(!resposta.ok) throw new Error('Não foi possível consultar os produtos');
 
-        const produtos = await resposta.json(); // Converte a resposta para JSON.
-        listaProdutos.innerHTML = ''; // Limpa a tabela antes de preencher.
+        const produtos = await resposta.json(); //Converter a resposta para JSON.
+        listaProduto.innerHTML = ''; // Limpando a tabela antes de preencher;
 
-        if (produtos.length === 0) {
+        if(produtos.length === 0){
             const linha = document.createElement('tr');
             const coluna = document.createElement('td');
-            coluna.colSpan = 5;
-            coluna.textContent = 'Nenhum produto cadastrado.';
-            linha.appendChild(coluna);
-            listaProdutos.appendChild(linha);
+            coluna.colSpan = 5; //Criando células na tabela.
+            coluna.textContent = 'Nenhum produto cadastrado';
+            linha.appendChild(coluna)
+            listaProduto.appendChild(linha);
             return;
         }
 
-        // Percorre os produtos recebidos e cria uma linha para cada registro.
+        //Percorrer os produtos recebidos e criar uma linha para cada produto.
         produtos.forEach((produto) => {
             const linha = document.createElement('tr');
 
-            // Cria as celulas com os dados do produto.
+            //Criar as celulas com os dados do produto
             [produto.id, produto.nome, produto.descricao || '-', formatarPreco(produto.preco)]
-                .forEach((valor) => {
+                .forEach((valor)=>{
                     const coluna = document.createElement('td');
-                    coluna.textContent = valor; // Usa textContent para evitar inserir HTML.
+                    coluna.textContent = valor //usa o textContent para enviar os dados
                     linha.appendChild(coluna);
-                });
-
-            // Cria a celula que recebera os botoes de acao.
+                })
+            
+            //cria a célula que recebera os botões de ação
             const colunaAcoes = document.createElement('td');
             const grupoBotoes = document.createElement('div');
-            grupoBotoes.className = 'acoes';
+            grupoBotoes.className = 'acoes'
 
-            // Botao que carrega o produto no formulario para edicao.
+            //cria um botão que carrega o produto no formulário para edição.
             const botaoEditar = document.createElement('button');
             botaoEditar.textContent = 'Editar';
-            botaoEditar.type = 'button';
+            botaoEditar.type = 'button'
             botaoEditar.addEventListener('click', () => prepararEdicao(produto));
 
-            // Botao que exclui o produto.
+            //criando o botão de excluir produto.
             const botaoExcluir = document.createElement('button');
             botaoExcluir.textContent = 'Excluir';
             botaoExcluir.type = 'button';
             botaoExcluir.className = 'excluir';
-            botaoExcluir.addEventListener('click', () => excluirProduto(produto.id));
+            botaoExcluir.addEventListener('click', () => excluirProduto(produto.id))
 
-            // Adiciona os botoes na linha da tabela.
+            //Adicionar os botões na linha da tabela
             grupoBotoes.append(botaoEditar, botaoExcluir);
             colunaAcoes.appendChild(grupoBotoes);
             linha.appendChild(colunaAcoes);
 
-            // Adiciona a linha pronta na tabela.
-            listaProdutos.appendChild(linha);
+            //Adiciona a linha pronta na tabela
+            listaProduto.appendChild(linha);
         });
+
     } catch (erro) {
-        mostrarMensagem(erro.message, 'erro'); // Informa falhas de comunicacao.
+        mostrarMensagem(erro.mensagem, 'erro'); //Informa falhas de comunicação 
     }
 }
 
-// Converte o preco para o formato monetario brasileiro.
-function formatarPreco(valor) {
+// DELETE: Solicita e exclusão de um produto.
+async function excluirProduto(id){
+    //pedir a confirmação antes de excluir o produto
+    const confirmou = window.confirm('Deseja realmente excluir esse produto?');
+
+    if(!confirmou) return //Interrompe se o usuário cancelar.
+
+    try {
+        const resposta = await fetch(`http://localhost:3000/api/produtos/${id}`, {
+            method: 'DELETE' //Define o metado HTTP DELETE
+        });
+
+        const resultado = await resposta.json(); //Le a resposta da API
+
+        if(!resposta.ok) throw new Error(resultado.mensagem || 'Erro ao excluir o produto');
+
+        listarProdutos(); //Para atualizar a tabela    
+    } catch (erro) {
+        mostrarMensagem(erro.mensagem, 'erro'); //Exibe erro da requisição
+    }
+}
+
+// Converter texto para o formato monetario do Brasil;
+function formatarPreco(valor){
     return Number(valor).toLocaleString('pt-BR', {
         style: 'currency',
-        currency: 'BRL'
+        currency:'BRL'
     });
 }
 
-// Prepara o formulario com os dados do produto que sera alterado.
-function prepararEdicao(produto) {
-    produtoId.value = produto.id; // Guarda o ID para a requisicao PUT.
-    nome.value = produto.nome; // Preenche o nome.
-    descricao.value = produto.descricao || ''; // Preenche a descricao.
-    preco.value = Number(produto.preco).toFixed(2); // Preenche o preco.
-    tituloFormulario.textContent = 'Editar produto'; // Altera o titulo.
-    btnSalvar.textContent = 'Salvar alteracoes'; // Altera o botao.
-    btnCancelar.hidden = false; // Mostra a opcao de cancelar.
-    window.scrollTo({ top: 0, behavior: 'smooth' }); // Leva o usuario ao formulario.
-}
-
-// POST ou PUT: envia os dados do formulario para a API.
+//POST ou PUT: envia os dados do formulário para API
 formProduto.addEventListener('submit', async (evento) => {
-    evento.preventDefault(); // Impede o recarregamento da pagina.
+    evento.preventDefault(); //Impede o recarregamento da página;
 
-    // Monta o objeto que sera convertido para JSON.
+    //monta o objeto que será convertido para json
     const dadosProduto = {
         nome: nome.value.trim(),
         descricao: descricao.value.trim(),
         preco: Number(preco.value)
     };
 
-    // Se existe ID, a operacao sera PUT; caso contrario, sera POST.
-    const estaEditando = produtoId.value !== '';
-    const url = estaEditando ? `${API_URL}/${produtoId.value}` : API_URL;
+    // Se existir o ID, a operação será um PUT, caso contrario será um POST.
+    const estaEditando = produtoId.value !== ''
+    const url = estaEditando ? `http://localhost:3000/api/produtos/${produtoId.value}` 
+        : 'http://localhost:3000/api/produtos';
     const metodo = estaEditando ? 'PUT' : 'POST';
 
+
     try {
-        const resposta = await fetch(url, {
-            method: metodo, // Define o metodo HTTP.
-            headers: { 'Content-Type': 'application/json' }, // Informa que o corpo e JSON.
-            body: JSON.stringify(dadosProduto) // Converte o objeto em texto JSON.
+        const resposta = await fetch (url, {
+            method: metodo, // Define o metodo HTTP (put ou post)
+            headers: { 'Content-type': 'application/json'}, //Informo que o corpo é JSON.
+            body: JSON.stringify(dadosProduto) //Converte o objeto em JSON
         });
 
-        const resultado = await resposta.json(); // Le a resposta do servidor.
-        if (!resposta.ok) throw new Error(resultado.mensagem || 'Erro ao salvar produto.');
+        const resultado = await resposta.json(); //Le a resposta do servidor;
+        if (!resposta.ok) throw new Error(resultado.mensagem || 'Erro ao salvar o produto');
 
-        mostrarMensagem(resultado.mensagem); // Mostra a confirmacao.
-        limparFormulario(); // Limpa os campos.
-        await listarProdutos(); // Atualiza a tabela com os dados do banco.
+        mostrarMensagem(resultado.mensagem); //mostra a confirmação
+        limparFormulario();
+        listarProdutos()
     } catch (erro) {
-        mostrarMensagem(erro.message, 'erro'); // Mostra o motivo da falha.
+        mostrarMensagem(erro.mensagem, 'erro'); //Mostra o motivo da falha
     }
 });
 
-// DELETE: solicita a exclusao de um produto.
-async function excluirProduto(id) {
-    // Pede confirmacao antes de excluir o registro.
-    const confirmou = window.confirm('Deseja realmente excluir este produto?');
-    if (!confirmou) return; // Interrompe se o usuario cancelar.
 
-    try {
-        const resposta = await fetch(`${API_URL}/${id}`, {
-            method: 'DELETE' // Define o metodo HTTP DELETE.
-        });
-
-        const resultado = await resposta.json(); // Le a resposta da API.
-        if (!resposta.ok) throw new Error(resultado.mensagem || 'Erro ao excluir produto.');
-
-        mostrarMensagem(resultado.mensagem); // Informa que a exclusao ocorreu.
-        await listarProdutos(); // Atualiza a tabela.
-    } catch (erro) {
-        mostrarMensagem(erro.message, 'erro'); // Exibe erros da requisicao.
-    }
+function prepararEdicao(produto){
+    produtoId.value = produto.id; //guarda o id para requisição PUT
+    nome.value = produto.nome; //preenche o nome
+    descricao.value = produto.descricao || ''; //preenche a descrição;
+    preco.value = Number(produto.preco).toFixed(2);
+    tituloFormulario.textContent = 'Editar produto'; //Altera o titulo.
+    btnSalvar.textContent = 'Salvar alterações'; //muda o texto do botão
+    btnCancelar.hidden = false; //Mostra a opção de cancelar;
+    window.scrollTo({ top: 0, behavior: 'smooth'}) //Leva o usuario ao formulario
 }
 
-
-
-// Ao clicar em cancelar, limpa o formulario de edicao.
 btnCancelar.addEventListener('click', limparFormulario);
 
-// Ao clicar em atualizar lista, executa novamente o GET.
 btnAtualizar.addEventListener('click', listarProdutos);
 
-// Carrega os produtos assim que a pagina e iniciada.
 listarProdutos();

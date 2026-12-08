@@ -1,18 +1,19 @@
-// Importa o Express para criar as rotas da API.
+//Importar o Express para criar as rotas da API
 const express = require('express');
 
-// Cria um roteador separado para os endpoints de produtos.
-const router = express.Router();
+// Criar um roteador separado para os endpoints de produto
+const router = express.Router()
 
-// Importa o Controller que executara cada operacao.
-const ProdutoController = require('../controllers/produtoController');
+//Importar o controller que executara cada operação
+const ProdutoController = require('../controllers/produtoController')
 
-// Associa cada metodo HTTP a sua funcao no Controller.
-router.get('/', ProdutoController.listar);          // GET: lista produtos.
-router.get('/:id', ProdutoController.buscarPorId); // GET: busca um produto.
-router.post('/', ProdutoController.criar);         // POST: insere um produto.
-router.put('/:id', ProdutoController.atualizar);   // PUT: atualiza um produto.
-router.delete('/:id', ProdutoController.excluir);  // DELETE: remove um produto.
+//Associa cada metodo HTTP a sua funcao no controller
+//GET, GET, POST,PUT,DELETE
+router.get('/', ProdutoController.listar);
+router.get('/:id', ProdutoController.buscarPorId);
+router.post('/', ProdutoController.criar);
+router.put('/:id', ProdutoController.atualizar);
+router.delete('/:id', ProdutoController.excluir);
 
-// Exporta as rotas para serem utilizadas pelo servidor principal.
-module.exports = router;
+//Exportar as rotas para serem utilizadas pelo servidor principal.
+module.exports = router
