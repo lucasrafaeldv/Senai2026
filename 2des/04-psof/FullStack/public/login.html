@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Faça seu Login</title>
     <link rel="stylesheet" href="css/style.css">
-    <script src="js/script.js" defer></script>
+    <script src="js/login.js" defer></script>
 </head>
 <body>
     <main class="container">
@@ -24,7 +24,8 @@
                 <label for="senha">Senha</label>
                 <input type="password" id="senha" name="password" placeholder="Digite sua senha" required>
 
-                <button type="button" id="loginUsuario" class="secundario">Entrar</button>
+                <p id="mensagemErro"></p>
+                <button type="button" id="botaoEntrar" class="secundario">Entrar</button>
             </form>
         </section>
     </main>
