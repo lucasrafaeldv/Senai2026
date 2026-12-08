@@ -21,3 +21,10 @@ Banco de dados:
 
 Cadastro:
 <img width="1859" height="877" alt="Captura de tela 2026-12-08 163016" src="https://github.com/user-attachments/assets/36f2553b-c408-49fb-8c55-f83892960825" />
+
+Selecionar Todos:
+<img width="1901" height="903" alt="Captura de tela 2026-12-08 164704" src="https://github.com/user-attachments/assets/b616af21-37d9-40a2-9294-458568655d4d" />
+
+Selecionar Por ID:
+<img width="1898" height="851" alt="image" src="https://github.com/user-attachments/assets/8714a5ce-1585-4c3f-88f0-3565349824e7" />
+
